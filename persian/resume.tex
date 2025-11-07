@@ -1,0 +1,49 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{xepersian}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{tikz}
+
+\settextfont[
+    Path=assets/fonts/IRANSans/,
+    Extension=.ttf,
+    UprightFont=*,
+    BoldFont=* Bold,
+    ItalicFont=* Light,
+    BoldItalicFont=* Medium
+]{IRAN Sans}
+
+\setlatintextfont{Times New Roman}
+
+\geometry{margin=1in}
+\pagenumbering{gobble}
+
+\definecolor{darkblue}{RGB}{0,0,139}
+\titleformat{\section}{\color{darkblue}\normalsize\bfseries}{}{0em}{\vspace{0.7em}}
+\titlespacing*{\section}{0pt}{1.5ex plus 1ex minus .2ex}{0.5ex plus .2ex}
+\titleformat{\subsection}[block]{\color{darkblue}\bfseries}{}{0em}{\vspace{0.4em}\textbar\quad}
+
+\newcommand{\sectionline}{\vspace{-0.25em}\hrule width \textwidth height 1.2pt\vspace{0.5em}}
+\newcommand{\circularimage}[2][3cm]{%
+    \begin{tikzpicture}%
+        \clip (0,0) circle (#1/2);%
+        \node[inner sep=0pt] at (0,0) {\includegraphics[width=#1]{#2}};%
+    \end{tikzpicture}%
+}
+
+\begin{document}
+
+\input{content/header.tex}
+
+\input{content/sections/about-me.tex}
+\input{content/sections/education.tex}
+\input{content/sections/technical-skills.tex}
+\input{content/sections/experiences.tex}
+\input{content/sections/contact-info.tex}
+
+\end{document}
